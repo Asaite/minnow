@@ -8,13 +8,24 @@
 
 using namespace std;
 
-namespace {
 void get_URL( const string& host, const string& path )
 {
-  debug( "Function called: get_URL( \"{}\", \"{}\" )", host, path );
-  debug( "get_URL() function not yet implemented" );
+   TCPSocket sock;
+   sock.connect(Address(host,"http"));
+   sock.write("GET "+path+" HTTP/1.1\r\n"
+   		"Host: "+ host +"\r\n"
+   		"Connection: close\r\n"
+   		"\r\n"
+   );
+   sock.shutdown(SHUT_WR);
+   while(!sock.eof()){
+   string tmp;
+   sock.read(tmp);
+   cout <<tmp;
+   }
+   sock.close();
 }
-} // namespace
+
 
 int main( int argc, char* argv[] )
 {

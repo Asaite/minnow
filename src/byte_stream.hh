@@ -22,10 +22,16 @@ public:
   bool has_error() const { return error_; }; // Has the stream had an error?
 
 protected:
-  // Please add any additional state to the ByteStream here, and not to the Writer and Reader interfaces.
-  uint64_t capacity_;
-  bool error_ {};
+    // Please add any additional state to the ByteStream here, and not to the Writer and Reader interfaces.
+    uint64_t capacity_;      // Contains all the data
+    std::string container_;  // Indicates the pipeline status
+    bool is_closed_;
+    std::string stream_error_;
+    uint64_t pushed_bytes_;
+    uint64_t poped_bytes_;
+    bool error_;
 };
+
 
 class Writer : public ByteStream
 {

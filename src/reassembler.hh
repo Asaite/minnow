@@ -2,6 +2,10 @@
 
 #include "byte_stream.hh"
 
+#include <cstdint>
+#include <map>
+#include <optional>
+
 class Reassembler
 {
 public:
@@ -31,7 +35,6 @@ public:
   void insert( uint64_t first_index, std::string data, bool is_last_substring );
 
   // How many bytes are stored in the Reassembler itself?
-  // This function is for testing only; don't add extra state to support it.
   uint64_t count_bytes_pending() const;
 
   // Access output stream reader
@@ -42,5 +45,12 @@ public:
   const Writer& writer() const { return output_.writer(); }
 
 private:
-  ByteStream output_;
+  ByteStream output_; // the Reassembler writes to this ByteStream
+
+  std::map<uint64_t, std::string> buf_ {};
+  uint64_t total_pending_ {};
+
+  std::optional<uint64_t> end_index_ {};
+
+  auto split( uint64_t pos ) noexcept;
 };
